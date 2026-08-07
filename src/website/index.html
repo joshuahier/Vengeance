@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vengeance Bot - Powerful Discord Bot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f0f1e;
+            color: #e0e0e0;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(102, 126, 234, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav .links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.3em;
+            margin-bottom: 2rem;
+            color: #b0b0b0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            padding: 0.7rem 1.5rem;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 3rem 2rem;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3em;
+        }
+
+        /* Commands Page */
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .command-card {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s;
+        }
+
+        .command-card:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .command-name {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .command-desc {
+            color: #b0b0b0;
+            font-size: 0.9em;
+        }
+
+        /* Login */
+        .login-container {
+            max-width: 400px;
+            margin: 5rem auto;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .login-container h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #b0b0b0;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 6px;
+            color: #e0e0e0;
+            font-size: 1em;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .discord-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: #5865F2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .discord-btn:hover {
+            background: #4752C4;
+        }
+
+        /* Server Management */
+        .servers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .server-card {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s;
+        }
+
+        .server-card:hover {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .server-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            margin-bottom: 1rem;
+        }
+
+        .server-name {
+            font-weight: 600;
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+        }
+
+        .server-members {
+            color: #b0b0b0;
+            font-size: 0.9em;
+            margin-bottom: 1rem;
+        }
+
+        .settings-btn {
+            background: #667eea;
+            color: white;
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .settings-btn:hover {
+            background: #764ba2;
+        }
+
+        /* Search */
+        .search-box {
+            margin-bottom: 2rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 1em;
+        }
+
+        .search-box input::placeholder {
+            color: #666;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: auto;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .logout-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: #ff5252;
+        }
+
+        h1, h2, h3 {
+            color: #e0e0e0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-3 {
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="logo">⚔️ Vengeance</div>
+            <div class="links" id="navLinks">
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('commands')">Commands</a>
+                <a onclick="showPage('login')">Login</a>
+                <button class="btn-primary" onclick="inviteBot()">Invite Bot</button>
+            </div>
+            <div class="user-profile" id="userProfile" style="display: none;">
+                <div class="avatar"></div>
+                <span id="userName"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div class="page active" id="home">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>⚔️ Vengeance Bot</h1>
+                <p>The ultimate Discord bot for your server</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="inviteBot()">Invite to Server</button>
+                    <button class="btn-secondary" onclick="showPage('commands')">View Commands</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <h2 class="text-center mt-3">Features</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <h3>🎵 Music</h3>
+                    <p>High-quality music streaming with advanced controls and playlists.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎂 Birthday Reminders</h3>
+                    <p>Automatically celebrate member birthdays with customizable messages.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎁 Giveaways</h3>
+                    <p>Create and manage giveaways with automatic winner selection.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Statistics</h3>
+                    <p>Track server stats with live counters and analytics.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚙️ Customization</h3>
+                    <p>Fully customizable settings for your server needs.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🛡️ Moderation</h3>
+                    <p>Powerful moderation tools to keep your server safe.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Commands Page -->
+    <div class="page" id="commands">
+        <div class="container">
+            <h1>Commands</h1>
+            <div class="search-box">
+                <input type="text" id="commandSearch" placeholder="🔍 Search commands...">
+            </div>
+            <div class="commands-grid" id="commandsGrid">
+                <!-- Commands loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div class="page" id="login">
+        <div class="login-container">
+            <h2>Login</h2>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <button class="login-btn" onclick="loginUser()">Login</button>
+            <button class="discord-btn" onclick="discordLogin()">
+                <span>🎮</span> Login with Discord
+            </button>
+        </div>
+    </div>
+
+    <!-- Dashboard Page (After Login) -->
+    <div class="page" id="dashboard">
+        <div class="container">
+            <h1>Manage Your Servers</h1>
+            <div class="servers-grid" id="serversGrid">
+                <!-- Servers loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Server Settings Page -->
+    <div class="page" id="serverSettings">
+        <div class="container">
+            <h1 id="serverTitle">Server Settings</h1>
+            <div style="background: rgba(102, 126, 234, 0.1); padding: 2rem; border-radius: 12px; margin-top: 2rem;">
+                <h3>Coming Soon</h3>
+                <p>Advanced server configuration options will be available here.</p>
+                <button class="btn-secondary" onclick="showPage('dashboard')" style="margin-top: 1rem;">Back to Servers</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let allCommands = [];
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Load Commands
+        async function loadCommands() {
+            try {
+                const response = await fetch('/api/commands');
+                const data = await response.json();
+                allCommands = data.commands || [];
+                displayCommands(allCommands);
+            } catch (error) {
+                console.error('Error loading commands:', error);
+            }
+        }
+
+        function displayCommands(commands) {
+            const grid = document.getElementById('commandsGrid');
+            grid.innerHTML = commands.map(cmd => `
+                <div class="command-card">
+                    <div class="command-name">/${cmd.name}</div>
+                    <div class="command-desc">${cmd.description || 'No description'}</div>
+                    <div style="color: #999; font-size: 0.8em; margin-top: 0.5rem;">${cmd.category || 'Misc'}</div>
+                </div>
+            `).join('');
+        }
+
+        // Search Commands
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCommands();
+            
+            const searchInput = document.getElementById('commandSearch');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const term = e.target.value.toLowerCase();
+                    const filtered = allCommands.filter(cmd =>
+                        cmd.name.toLowerCase().includes(term) ||
+                        cmd.description.toLowerCase().includes(term)
+                    );
+                    displayCommands(filtered);
+                });
+            }
+        });
+
+        // Login Functions
+        function loginUser() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                currentUser = { username, avatar: '⚔️' };
+                updateNavbar();
+                showPage('dashboard');
+                loadServers();
+            }
+        }
+
+        function discordLogin() {
+            // In a real app, this would redirect to Discord OAuth
+            currentUser = { username: 'Discord User', avatar: '🎮' };
+            updateNavbar();
+            showPage('dashboard');
+            loadServers();
+        }
+
+        function logout() {
+            currentUser = null;
+            updateNavbar();
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            showPage('home');
+        }
+
+        function updateNavbar() {
+            const navLinks = document.getElementById('navLinks');
+            const userProfile = document.getElementById('userProfile');
+            
+            if (currentUser) {
+                navLinks.innerHTML = `
+                    <a onclick="showPage('home')">Home</a>
+                    <a onclick="showPage('commands')">Commands</a>
+                    <a onclick="showPage('dashboard')">Dashboard</a>
+                `;
+                userProfile.style.display = 'flex';
+                document.getElementById('userName').textContent = currentUser.username;
+            } else {
+                navLinks.innerHTML = `
+                    <a onclick="showPage('home')">Home</a>
+                    <a onclick="showPage('commands')">Commands</a>
+                    <a onclick="showPage('login')">Login</a>
+                    <button class="btn-primary" onclick="inviteBot()">Invite Bot</button>
+                `;
+                userProfile.style.display = 'none';
+            }
+        }
+
+        // Load Servers (Mock Data)
+        function loadServers() {
+            const mockServers = [
+                { id: 1, name: 'My Server', members: 150, icon: '🎮' },
+                { id: 2, name: 'Gaming Hub', members: 500, icon: '🎯' },
+                { id: 3, name: 'Community', members: 1200, icon: '👥' }
+            ];
+
+            const grid = document.getElementById('serversGrid');
+            grid.innerHTML = mockServers.map(server => `
+                <div class="server-card">
+                    <div class="server-icon">${server.icon}</div>
+                    <div class="server-name">${server.name}</div>
+                    <div class="server-members">${server.members} members</div>
+                    <button class="settings-btn" onclick="openServerSettings('${server.name}')">Settings</button>
+                </div>
+            `).join('');
+        }
+
+        function openServerSettings(serverName) {
+            document.getElementById('serverTitle').textContent = `${serverName} Settings`;
+            showPage('serverSettings');
+        }
+
+        function inviteBot() {
+            // Replace with your actual Discord invite URL
+            window.open('https://discord.com/oauth2/authorize?client_id=YOUR_BOT_ID&scope=bot&permissions=0', '_blank');
+        }
+    </script>
+</body>
+</html>
+

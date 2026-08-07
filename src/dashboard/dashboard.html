@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vengeance Bot - Commands Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 2em;
+            margin: 10px 0;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .search-box {
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1em;
+            border: 2px solid white;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .command-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .command-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .command-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .command-description {
+            color: #555;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .command-category {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #333;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .command-meta {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        .no-results {
+            text-align: center;
+            color: white;
+            padding: 40px;
+            font-size: 1.2em;
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 1.2em;
+            padding: 40px;
+        }
+
+        .error {
+            background: #ff6b6b;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.2s;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚔️ Vengeance Bot</h1>
+            <p>Commands Dashboard</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>Total Commands</p>
+                <h3 id="totalCommands">-</h3>
+            </div>
+            <div class="stat-card">
+                <p>Categories</p>
+                <h3 id="totalCategories">-</h3>
+            </div>
+            <div class="stat-card">
+                <p>Bot Status</p>
+                <h3 id="botStatus">-</h3>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="🔍 Search commands..."
+            >
+        </div>
+
+        <div class="filter-buttons" id="filterButtons"></div>
+
+        <div id="error" class="error" style="display: none;"></div>
+        <div id="loading" class="loading">Loading commands...</div>
+        <div class="commands-grid" id="commandsGrid" style="display: none;"></div>
+        <div id="noResults" class="no-results" style="display: none;">No commands found</div>
+    </div>
+
+    <script>
+        let allCommands = [];
+        let filteredCommands = [];
+        let selectedCategory = 'all';
+
+        async function loadCommands() {
+            try {
+                const response = await fetch('/api/commands');
+                if (!response.ok) throw new Error('Failed to load commands');
+                
+                const data = await response.json();
+                allCommands = data.commands || [];
+                filteredCommands = allCommands;
+
+                document.getElementById('totalCommands').textContent = allCommands.length;
+                document.getElementById('botStatus').textContent = '🟢 Online';
+
+                const categories = [...new Set(allCommands.map(cmd => cmd.category))].filter(Boolean);
+                document.getElementById('totalCategories').textContent = categories.length;
+
+                setupFilters(categories);
+                renderCommands();
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('commandsGrid').style.display = 'grid';
+            } catch (error) {
+                console.error('Error loading commands:', error);
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('error').textContent = 'Failed to load commands: ' + error.message;
+            }
+        }
+
+        function setupFilters(categories) {
+            const filterContainer = document.getElementById('filterButtons');
+            filterContainer.innerHTML = '<button class="filter-btn active" data-category="all">All</button>';
+            
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = 'filter-btn';
+                btn.textContent = cat;
+                btn.dataset.category = cat;
+                btn.onclick = () => filterByCategory(cat);
+                filterContainer.appendChild(btn);
+            });
+
+            document.querySelector('[data-category="all"]').onclick = () => filterByCategory('all');
+        }
+
+        function filterByCategory(category) {
+            selectedCategory = category;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+
+            if (category === 'all') {
+                filteredCommands = allCommands;
+            } else {
+                filteredCommands = allCommands.filter(cmd => cmd.category === category);
+            }
+
+            applySearch();
+        }
+
+        function applySearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (searchTerm.trim() === '') {
+                renderCommands();
+                return;
+            }
+
+            const searched = filteredCommands.filter(cmd =>
+                cmd.name.toLowerCase().includes(searchTerm) ||
+                (cmd.description && cmd.description.toLowerCase().includes(searchTerm))
+            );
+
+            renderCommands(searched);
+        }
+
+        function renderCommands(commands = filteredCommands) {
+            const grid = document.getElementById('commandsGrid');
+            const noResults = document.getElementById('noResults');
+
+            if (commands.length === 0) {
+                grid.style.display = 'none';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            noResults.style.display = 'none';
+            grid.innerHTML = commands.map(cmd => `
+                <div class="command-card">
+                    <div class="command-name">/${cmd.name}</div>
+                    <div class="command-description">${cmd.description || 'No description'}</div>
+                    ${cmd.category ? `<div class="command-category">${cmd.category}</div>` : ''}
+                    <div class="command-meta">
+                        ${cmd.usage ? `Usage: <code>${cmd.usage}</code>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('searchInput').addEventListener('input', applySearch);
+
+        loadCommands();
+    </script>
+</body>
+</html>
+
