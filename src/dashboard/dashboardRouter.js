@@ -12,7 +12,13 @@ export function setDashboardBot(client) {
   botClient = client;
 }
 
+// Serve website index
 router.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '../website/index.html'));
+});
+
+// Serve old dashboard for backwards compatibility
+router.get('/commands', (req, res) => {
   res.sendFile(path.join(__dirname, 'dashboard.html'));
 });
 

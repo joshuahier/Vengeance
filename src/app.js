@@ -158,7 +158,7 @@ class TitanBot extends Client {
     });
 
     // Dashboard routes
-    app.use('/dashboard', dashboardRouter);
+    app.use('/', dashboardRouter);
 
     app.get('/health', (req, res) => {
       const dbStatus = this.db?.getStatus?.() || { isDegraded: 'unknown' };
@@ -223,7 +223,7 @@ class TitanBot extends Client {
         startupLog(`✅ Web Server running on ${host}:${port}`);
         startupLog(`Health endpoint: http://${host}:${port}/health`);
         startupLog(`Ready endpoint: http://${host}:${port}/ready`);
-        startupLog(`Dashboard: http://${host}:${port}/dashboard`);
+        startupLog(`Website: http://${host}:/`);
       });
 
       server.on('error', (error) => {
